@@ -1,0 +1,851 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Student Dashboard</title>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: 0.3s;
+    }
+
+    header {
+      background: var(--card);
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    header h1 {
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    nav {
+      background: var(--card);
+      padding: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    main {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    section {
+      padding: 55px 0;
+      scroll-margin-top: 65px;
+    }
+
+    h2 {
+      color: var(--accent);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      padding: 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin: 15px 0;
+    }
+
+    button, .button {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      margin: 5px 3px;
+    }
+
+    button:hover, .button:hover {
+      opacity: 0.85;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .clock-container {
+      text-align: center;
+      margin: 25px 0;
+    }
+
+    #clock {
+      font-size: 35px;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 500px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--accent);
+      background: var(--bg);
+    }
+
+    .progress-bar {
+      height: 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 10px;
+    }
+
+    .task-list, .note-list, .goal-list {
+      list-style: none;
+      margin-top: 15px;
+    }
+
+    .task-list li, .note-list li, .goal-list li {
+      background: var(--bg);
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      opacity: 0.5;
+    }
+
+    .quote-box {
+      text-align: center;
+      padding: 30px;
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      background: var(--card);
+    }
+
+    #quote {
+      font-size: 21px;
+      font-style: italic;
+      margin-bottom: 15px;
+      color: var(--text);
+    }
+
+    .resource-link {
+      color: var(--accent);
+      display: block;
+      margin: 10px 0;
+    }
+
+    .small-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      background: var(--card);
+      padding: 25px;
+      margin-top: 30px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        gap: 10px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      #clock {
+        font-size: 27px;
+      }
+
+      section {
+        padding: 35px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>My Student Dashboard</h1>
+    <p>Learning today, building tomorrow.</p>
+    <button onclick="toggleTheme()">Switch Theme</button>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#timetable">Timetable</a></li>
+      <li><a href="#todo">Tasks</a></li>
+      <li><a href="#progress">Progress</a></li>
+      <li><a href="#inspiration">Inspiration</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#notes">Notes</a></li>
+      <li><a href="#goals">Goals</a></li>
+      <li><a href="#exam">Exam</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- HOME -->
+    <section id="home">
+      <div class="clock-container card">
+        <h2>Current Time</h2>
+        <div id="clock">00:00:00</div>
+        <p id="date"></p>
+      </div>
+
+      <h2>Welcome to My Dashboard!</h2>
+      <div class="card">
+        <h3>Hello and welcome!</h3>
+        <p>
+          This is my personal student dashboard. I use it to
+          organize my studies, track my progress, and develop
+          my coding skills.
+        </p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="card">
+        <h3>Who Am I?</h3>
+        <p>
+          My name is Ebrima Jarju aged 16 a student who enjoys learning technology,
+          solving problems, and discovering new things.
+          I am currently learning web development and programming.
+        </p>
+      </div>
+    </section>
+
+    <!-- TIMETABLE -->
+    <section id="timetable">
+      <h2>My School Timetable</h2>
+      <div class="card table-wrapper">
+        <table>
+          <tr>
+            <th>Day</th>
+            <th>School Subjects</th>
+            <th>Extra Activities</th>
+          </tr>
+          <tr>
+            <td>Monday</td>
+            <td>Civic Education, English, Mathematics, Technical Drawing</td>
+            <td>Extended studies until 5:00 PM</td>
+          </tr>
+          <tr>
+            <td>Tuesday</td>
+            <td>Chemistry, Further Mathematics, ICT, Physics</td>
+            <td>Extended studies until 5:00 PM</td>
+          </tr>
+          <tr>
+            <td>Wednesday</td>
+            <td>Chemistry, Physics, ICT, Applied Electricity, P.E., Civic Education</td>
+            <td>Extended studies until 5:00 PM</td>
+          </tr>
+          <tr>
+            <td>Thursday</td>
+            <td>ICT, English, Physics, Further Mathematics, Mathematics</td>
+            <td>None scheduled</td>
+          </tr>
+          <tr>
+            <td>Friday</td>
+            <td>ICT class</td>
+            <td>9:00 AM – approximately 11:00 AM</td>
+          </tr>
+          <tr>
+            <td>Saturday</td>
+            <td>Applied Electricity, English, Technical Drawing</td>
+            <td>Sometimes extracurricular activities</td>
+          </tr>
+          <tr>
+            <td>Sunday</td>
+            <td>No fixed school timetable</td>
+            <td>Personal activities</td>
+          </tr>
+        </table>
+        <p class="small-text">
+          School normally starts at 8:00 AM. Regular school closes
+          at 1:05 PM Monday to Thursday and 11:40 AM on Saturday.
+        </p>
+      </div>
+    </section>
+
+    <!-- TO DO LIST -->
+    <section id="todo">
+      <h2>My To-Do List</h2>
+      <div class="card">
+        <input id="taskInput" type="text" placeholder="Enter a task...">
+        <button onclick="addTask()">Add Task</button>
+        <ul id="taskList" class="task-list"></ul>
+      </div>
+    </section>
+
+    <!-- LEARNING PROGRESS -->
+    <section id="progress">
+      <h2>My Learning Progress</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>HTML</h3>
+          <p>85%</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:85%"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>CSS</h3>
+          <p>65%</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:65%"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>JavaScript</h3>
+          <p>40%</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:40%"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Python</h3>
+          <p>15%</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:15%"></div>
+          </div>
+        </div>
+      </div>
+      <p class="small-text">
+        These are example progress values. You can change them as you learn.
+      </p>
+    </section>
+
+    <!-- INSPIRATION -->
+    <section id="inspiration">
+      <h2>Daily Inspiration</h2>
+      <div class="quote-box">
+        <p id="quote">Believe in yourself and keep learning!</p>
+        <button onclick="newQuote()">New Quote</button>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources">
+      <h2>Study Resources</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Web Development</h3>
+          <a class="resource-link" href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a>
+          <a class="resource-link" href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN Web Docs</a>
+        </div>
+
+        <div class="card">
+          <h3>Python Programming</h3>
+          <a class="resource-link" href="https://www.python.org/doc/" target="_blank" rel="noopener">Python Documentation</a>
+          <a class="resource-link" href="https://www.learnpython.org/" target="_blank" rel="noopener">Learn Python</a>
+        </div>
+
+        <div class="card">
+          <h3>School Subjects</h3>
+          <a class="resource-link" href="https://www.khanacademy.org/" target="_blank" rel="noopener">Khan Academy</a>
+          <a class="resource-link" href="https://phet.colorado.edu/" target="_blank" rel="noopener">PhET Simulations</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECT NOTES -->
+    <section id="notes">
+      <h2>My Subject Notes</h2>
+      <div class="card">
+        <input id="noteSubject" type="text" placeholder="Subject (e.g. Physics)">
+        <textarea id="noteText" rows="4" placeholder="Write your notes here..."></textarea>
+        <button onclick="addNote()">Save Note</button>
+        <ul id="noteList" class="note-list"></ul>
+      </div>
+    </section>
+
+    <!-- DAILY GOALS -->
+    <section id="goals">
+      <h2>My Daily Goals</h2>
+      <div class="card">
+        <input id="goalInput" type="text" placeholder="Enter a goal...">
+        <button onclick="addGoal()">Add Goal</button>
+        <ul id="goalList" class="goal-list"></ul>
+      </div>
+    </section>
+
+    <!-- EXAM COUNTDOWN -->
+    <section id="exam">
+      <h2>Exam Countdown</h2>
+      <div class="card">
+        <p>Choose your examination date:</p>
+        <input type="date" id="examDate">
+        <button onclick="saveExamDate()">Save Exam Date</button>
+        <h3 id="countdown">Choose a date to start your countdown.</h3>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2>My Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Personal Website</h3>
+          <p>My first personal website built using HTML, CSS and JavaScript.</p>
+        </div>
+        <div class="card">
+          <h3>Future Project</h3>
+          <p>More exciting programming projects coming soon! na me talk am E. Jarju</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>My Skills</h2>
+      <div class="grid">
+        <div class="card"><h3>HTML</h3><p>Building website structures.</p></div>
+        <div class="card"><h3>CSS</h3><p>Designing attractive websites.</p></div>
+        <div class="card"><h3>JavaScript</h3><p>Adding interactivity.</p></div>
+        <div class="card"><h3>Python</h3><p>Learning programming logic.</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <div class="card">
+        <p>
+  Email me:
+  <a href="mailto:your-email@example.com">
+     
+  </a>
+</p>
+        <form id="contactForm">
+          <input type="text" id="contactName" placeholder="Your name" required>
+          <input type="email" id="contactEmail" placeholder="Your email" required>
+          <textarea id="contactMessage" rows="5" placeholder="Your message" required></textarea>
+          <button type="submit">Prepare Message</button>
+        </form>
+        <p class="small-text">
+          This demo prepares an email using your email application.
+          It does not send or store messages on a server.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Ebrima jarju's student Dashboard. Keep learning and growing!</p>
+  </footer>
+
+  <script>
+    // LIVE CLOCK
+    function updateClock() {
+      let now = new Date();
+
+      document.getElementById("clock").textContent =
+        now.toLocaleTimeString();
+
+      document.getElementById("date").textContent =
+        now.toDateString();
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+
+
+    // DARK AND LIGHT MODE
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+
+      let theme = document.body.classList.contains("light")
+        ? "light"
+        : "dark";
+
+      localStorage.setItem("theme", theme);
+    }
+
+    if (localStorage.getItem("theme") === "light") {
+      document.body.classList.add("light");
+    }
+
+
+    // DAILY INSPIRATION
+    function newQuote() {
+      let quotes = [
+        "Believe in yourself and keep learning!",
+        "Great things take time.",
+        "Never stop improving yourself.",
+        "Every expert was once a beginner.",
+        "Consistency is the key to success.",
+        "Your future is created by what you do today.",
+        "Small steps every day lead to big achievements.",
+        "The word impossible doesn't exist in my Dictionary Ebou's Dictionary"
+      ];
+
+      let randomIndex = Math.floor(Math.random() * quotes.length);
+
+      document.getElementById("quote").textContent =
+        quotes[randomIndex];
+    }
+
+
+    // TO-DO LIST
+    let tasks = JSON.parse(localStorage.getItem("myTasks")) || [];
+
+    function displayTasks() {
+      let taskList = document.getElementById("taskList");
+      taskList.innerHTML = "";
+
+      tasks.forEach(function(task, index) {
+        let li = document.createElement("li");
+
+        let span = document.createElement("span");
+        span.textContent = task.text;
+
+        if (task.completed) {
+          span.classList.add("completed");
+        }
+
+        span.onclick = function() {
+          tasks[index].completed = !tasks[index].completed;
+          saveTasks();
+        };
+
+        let deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+
+        deleteButton.onclick = function() {
+          tasks.splice(index, 1);
+          saveTasks();
+        };
+
+        li.appendChild(span);
+        li.appendChild(deleteButton);
+        taskList.appendChild(li);
+      });
+    }
+
+    function saveTasks() {
+      localStorage.setItem("myTasks", JSON.stringify(tasks));
+      displayTasks();
+    }
+
+    function addTask() {
+      let input = document.getElementById("taskInput");
+      let task = input.value.trim();
+
+      if (task === "") {
+        alert("Please enter a task!");
+        return;
+      }
+
+      tasks.push({
+        text: task,
+        completed: false
+      });
+
+      input.value = "";
+      saveTasks();
+    }
+
+    displayTasks();
+
+
+    // SUBJECT NOTES
+    let notes = JSON.parse(localStorage.getItem("myNotes")) || [];
+
+    function displayNotes() {
+      let noteList = document.getElementById("noteList");
+      noteList.innerHTML = "";
+
+      notes.forEach(function(note, index) {
+        let li = document.createElement("li");
+        let content = document.createElement("span");
+
+        content.textContent = note.subject + ": " + note.text;
+
+        let deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+
+        deleteButton.onclick = function() {
+          notes.splice(index, 1);
+          saveNotes();
+        };
+
+        li.appendChild(content);
+        li.appendChild(deleteButton);
+        noteList.appendChild(li);
+      });
+    }
+
+    function addNote() {
+      let subject = document.getElementById("noteSubject").value.trim();
+      let text = document.getElementById("noteText").value.trim();
+
+      if (subject === "" || text === "") {
+        alert("Please enter both a subject and some notes.");
+        return;
+      }
+
+      notes.push({ subject: subject, text: text });
+
+      document.getElementById("noteSubject").value = "";
+      document.getElementById("noteText").value = "";
+
+      saveNotes();
+    }
+
+    function saveNotes() {
+      localStorage.setItem("myNotes", JSON.stringify(notes));
+      displayNotes();
+    }
+
+    displayNotes();
+
+
+    // DAILY GOALS
+    let goals = JSON.parse(localStorage.getItem("myGoals")) || [];
+
+    function displayGoals() {
+      let goalList = document.getElementById("goalList");
+      goalList.innerHTML = "";
+
+      goals.forEach(function(goal, index) {
+        let li = document.createElement("li");
+
+        let span = document.createElement("span");
+        span.textContent = goal.text;
+
+        if (goal.completed) {
+          span.classList.add("completed");
+        }
+
+        span.onclick = function() {
+          goals[index].completed = !goals[index].completed;
+          saveGoals();
+        };
+
+        let deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+
+        deleteButton.onclick = function() {
+          goals.splice(index, 1);
+          saveGoals();
+        };
+
+        li.appendChild(span);
+        li.appendChild(deleteButton);
+        goalList.appendChild(li);
+      });
+    }
+
+    function addGoal() {
+      let input = document.getElementById("goalInput");
+      let goal = input.value.trim();
+
+      if (goal === "") {
+        alert("Please enter a goal!");
+        return;
+      }
+
+      goals.push({
+        text: goal,
+        completed: false
+      });
+
+      input.value = "";
+      saveGoals();
+    }
+
+    function saveGoals() {
+      localStorage.setItem("myGoals", JSON.stringify(goals));
+      displayGoals();
+    }
+
+    displayGoals();
+
+
+    // EXAM COUNTDOWN
+    let savedExamDate = localStorage.getItem("examDate");
+
+    if (savedExamDate) {
+      document.getElementById("examDate").value = savedExamDate;
+      updateCountdown();
+    }
+
+    function saveExamDate() {
+      let date = document.getElementById("examDate").value;
+
+      if (!date) {
+        alert("Please choose an examination date.");
+        return;
+      }
+
+      localStorage.setItem("examDate", date);
+      updateCountdown();
+    }
+
+    function updateCountdown() {
+      let date = document.getElementById("examDate").value;
+
+      if (!date) return;
+
+      let exam = new Date(date + "T00:00:00");
+      let today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      let difference = exam - today;
+      let days = Math.ceil(difference / (1000 * 60 * 60 * 24));
+
+      let message = "";
+
+      if (days > 0) {
+        message = days + " days until your examination!";
+      } else if (days === 0) {
+        message = "Your examination is today. Good luck!";
+      } else {
+        message = "That examination date has passed.";
+      }
+
+      document.getElementById("countdown").textContent = message;
+    }
+
+
+    // CONTACT FORM
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      let name = document.getElementById("contactName").value;
+      let email = document.getElementById("contactEmail").value;
+      let message = document.getElementById("contactMessage").value;
+
+      let subject = encodeURIComponent("Website message from " + name);
+      let body = encodeURIComponent(
+        "Name: " + name + "\nEmail: " + email + "\n\n" + message
+      );
+
+      window.location.href =
+        "mailto:?subject=" + subject + "&body=" + body;
+    });
+
+  </script>
+
+</body>
+</html>
